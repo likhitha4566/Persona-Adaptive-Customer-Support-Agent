@@ -1,0 +1,88 @@
+SUBSCRIPTION MANAGEMENT GUIDE
+=============================
+
+VIEWING YOUR CURRENT PLAN
+--------------------------
+Dashboard > Settings > Billing > Current Plan
+This page shows:
+- Your active plan name and price
+- Next billing date
+- Number of seats used vs available
+- Storage used vs available
+- API usage this billing cycle
+
+UPGRADING YOUR PLAN
+-------------------
+How to upgrade:
+  1. Go to Settings > Billing > Change Plan
+  2. Select the plan you want to upgrade to
+  3. Review the prorated charge (you pay only the difference for remaining days)
+  4. Confirm payment
+  5. New features and limits activate immediately
+
+Example proration:
+  You pay $29/month (Starter). On day 15 of your cycle, you upgrade to Professional ($99/month).
+  You are charged: ($99 - $29) x (15/30) = $35 immediately.
+  Next month you are charged the full $99.
+
+DOWNGRADING YOUR PLAN
+---------------------
+How to downgrade:
+  1. Go to Settings > Billing > Change Plan
+  2. Select the lower-tier plan
+  3. Confirm the downgrade
+  4. Current plan continues until the next billing date
+  5. Downgrade takes effect at the start of next cycle
+
+Important notes on downgrading:
+  - If you exceed the new plan's user limit, excess users will be deactivated (you choose which ones)
+  - If storage exceeds new plan limits, you must delete files before the downgrade takes effect
+  - API rate limits change immediately upon downgrade taking effect
+  - You will not be refunded for the remaining days on your current plan
+
+ADDING AND REMOVING SEATS
+--------------------------
+Add a seat:
+  1. Settings > Team > Members > Invite Member
+  2. Enter email address and assign role (Admin, Editor, Viewer)
+  3. A prorated charge is added to your next invoice
+  4. Invited member receives activation email
+
+Remove a seat:
+  1. Settings > Team > Members > Click member > Remove from Team
+  2. The seat becomes available immediately
+  3. Removed member loses access immediately
+  4. No refund for removed seats mid-cycle
+
+MANAGING ANNUAL VS MONTHLY BILLING
+-----------------------------------
+Switching from monthly to annual:
+  - Save 20% on your subscription cost
+  - Paid upfront for 12 months
+  - Switch anytime from Settings > Billing > Billing Frequency
+  - Annual refunds are prorated if you cancel early
+
+Switching from annual to monthly:
+  - Takes effect at your next annual renewal date
+  - You will not be moved to monthly mid-cycle
+
+PAUSING YOUR SUBSCRIPTION
+--------------------------
+Pause is available on Professional and Enterprise plans.
+  - Account pauses for up to 3 months
+  - You are charged 20% of your plan cost during pause
+  - All data is preserved
+  - No new data can be added while paused
+  - Pause from: Settings > Billing > Pause Subscription
+
+CANCELLING YOUR SUBSCRIPTION
+-----------------------------
+  1. Go to Settings > Billing > Cancel Subscription
+  2. Select a reason for cancellation (helps us improve)
+  3. Confirm cancellation
+  4. Access continues until end of paid period
+  5. Export your data: Settings > Data Export > Download All
+  6. After 30 days post-cancellation, data is permanently deleted
+
+If you cancel within 14 days of a charge, you may be eligible for a refund.
+See the Billing Policy document for full refund terms.

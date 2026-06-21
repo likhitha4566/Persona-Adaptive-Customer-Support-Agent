@@ -1,0 +1,91 @@
+SECURITY AND COMPLIANCE DOCUMENTATION
+======================================
+
+DATA ENCRYPTION
+---------------
+Data at rest:
+  - All stored data is encrypted using AES-256
+  - Database backups are encrypted before storage
+  - File attachments are encrypted individually
+  - Encryption keys are managed via AWS KMS with automatic rotation
+
+Data in transit:
+  - All connections require TLS 1.2 or higher
+  - API endpoints enforce HTTPS — HTTP requests are rejected
+  - Internal service communication uses mutual TLS (mTLS)
+
+COMPLIANCE CERTIFICATIONS
+--------------------------
+SOC 2 Type II: Audited annually. Report available under NDA for Enterprise customers.
+GDPR: Fully compliant. Data Processing Agreement (DPA) available on request.
+HIPAA: Available on Enterprise plan with Business Associate Agreement (BAA).
+ISO 27001: Certification in progress, expected Q3 2025.
+PCI DSS: We do not store card data. Payment processing via Stripe (PCI Level 1 compliant).
+
+ACCESS CONTROLS
+---------------
+Role-based access control (RBAC):
+  - Admin: Full system access
+  - Editor: Create, edit, delete own content; view all content
+  - Viewer: Read-only access
+  - Custom roles: Available on Enterprise plan
+
+Multi-Factor Authentication (MFA):
+  - Optional for Starter plan
+  - Required for all Admin accounts
+  - TOTP-based (Google Authenticator, Authy compatible)
+  - Enterprise plans can enforce MFA for all users via admin policy
+
+Single Sign-On (SSO):
+  - SAML 2.0 and OAuth 2.0 supported
+  - Available on Enterprise plan
+  - Supported identity providers: Okta, Azure AD, Google Workspace, OneLogin
+  - Setup: Settings > Security > SSO Configuration
+
+IP RESTRICTIONS
+---------------
+Enterprise accounts can whitelist IP ranges:
+  - Settings > Security > IP Allowlist
+  - Supports CIDR notation (e.g., 192.168.1.0/24)
+  - Non-whitelisted IPs receive 403 Forbidden
+  - Emergency override available via support if locked out
+
+AUDIT LOGS
+----------
+What is logged:
+  - User logins and failed login attempts
+  - API key creation and deletion
+  - Data exports and downloads
+  - Permission changes
+  - Billing changes
+  - Content creation, edits, deletions
+
+Access audit logs:
+  - UI: Settings > Security > Audit Log
+  - API: GET /v1/audit-log?from=2024-01-01&to=2024-12-31
+  - Retention: 90 days (Professional), 1 year (Enterprise)
+  - Export to CSV or JSON for SIEM integration
+
+VULNERABILITY DISCLOSURE
+--------------------------
+If you discover a security vulnerability:
+  - Email: security@example.com
+  - PGP key available at: example.com/.well-known/security.txt
+  - Response within 24 hours
+  - We follow coordinated disclosure with 90-day deadline
+  - Bug bounty program: bounty.example.com
+
+DATA RESIDENCY
+--------------
+Default: Data stored in US-East (AWS us-east-1)
+EU customers: EU data residency available on Professional plan and above
+  - Data stored in EU-West (AWS eu-west-1, Ireland)
+  - Enable at Settings > Security > Data Residency
+
+INCIDENT RESPONSE
+-----------------
+In the event of a security incident affecting your data:
+  - You will be notified within 72 hours (GDPR requirement)
+  - Notification sent to account owner's email
+  - Incident report with timeline and impact available within 7 days
+  - Historical incidents: status.example.com/incidents

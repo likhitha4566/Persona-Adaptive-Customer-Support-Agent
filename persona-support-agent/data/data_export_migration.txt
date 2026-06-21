@@ -1,0 +1,90 @@
+DATA EXPORT AND MIGRATION GUIDE
+================================
+
+EXPORTING YOUR DATA
+--------------------
+All accounts can export their complete data at any time.
+
+Export all data:
+  1. Go to Settings > Data Export
+  2. Click "Start Full Export"
+  3. Choose format: JSON (for developers), CSV (for spreadsheets), or ZIP (includes files)
+  4. Receive email with download link when ready (5 min to 2 hours depending on data size)
+  5. Download link expires after 48 hours
+
+Export specific data types:
+  - Records only: Settings > Data Export > Records > Export CSV
+  - Files only: Settings > Data Export > Files > Export ZIP
+  - User activity log: Settings > Security > Audit Log > Export CSV
+  - Billing history: Settings > Billing > Invoice History > Export PDF
+
+MIGRATING FROM ANOTHER PLATFORM
+---------------------------------
+We support direct migration from:
+  - Salesforce: Use our Salesforce Import tool at app.example.com/import/salesforce
+  - HubSpot: Settings > Import > HubSpot > Connect and Import
+  - Notion: Export from Notion as Markdown, then use our Markdown importer
+  - Airtable: Export from Airtable as CSV, then use Settings > Import > CSV Upload
+  - Custom: Use our Import API at /v1/import for programmatic bulk import
+
+IMPORT API REFERENCE
+--------------------
+Bulk import endpoint:
+  POST /v1/import
+  Content-Type: application/json
+  Authorization: Bearer YOUR_API_KEY
+
+Request body:
+  {
+    "type": "records",
+    "data": [
+      {"name": "Item 1", "status": "active", "tags": ["tag1"]},
+      {"name": "Item 2", "status": "pending", "tags": ["tag2"]}
+    ],
+    "options": {
+      "duplicate_handling": "skip",   // skip, overwrite, or create_new
+      "batch_size": 100,
+      "notify_on_complete": true
+    }
+  }
+
+Rate limit: 1000 records per request, 10 requests per minute.
+Large imports are queued and processed asynchronously.
+Check status: GET /v1/import/{import_id}/status
+
+DATA PORTABILITY RIGHTS (GDPR)
+-------------------------------
+Under GDPR, EU residents have the right to data portability.
+We provide machine-readable exports in JSON format for all personal data.
+
+To request a complete personal data export:
+  - Logged in: Settings > Privacy > Download My Data
+  - Not logged in: Email privacy@example.com with proof of identity
+  - Processing time: Up to 30 days (usually within 48 hours)
+
+To request data deletion:
+  - Logged in: Settings > Privacy > Delete My Account and Data
+  - Not logged in: Email privacy@example.com
+  - What is deleted: All personal data, content, and account records
+  - What is retained: Billing records (required by law for 7 years), anonymized usage data
+
+DATA RETENTION POLICY
+----------------------
+Active accounts: Data retained indefinitely while account is active
+Cancelled accounts: Data retained for 30 days after cancellation
+Suspended accounts: Data retained for 30 days after suspension
+Deleted accounts: Data purged within 30 days of deletion request
+
+Backup retention:
+  - Daily backups retained for 7 days (Professional)
+  - Daily backups retained for 30 days (Enterprise)
+  - Point-in-time recovery available for Enterprise (30-minute granularity)
+
+MIGRATING AWAY FROM OUR PLATFORM
+---------------------------------
+We believe in data portability. If you decide to leave:
+  1. Export all your data using the methods above
+  2. Data exports include all metadata and attachments
+  3. Our export formats are documented at developers.example.com/export-format
+  4. We can provide a data migration consultant for Enterprise customers at no charge
+  5. Support team is available to help with migration questions even after cancellation

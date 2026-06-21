@@ -1,0 +1,110 @@
+API ERROR CODES REFERENCE
+==========================
+
+HTTP STATUS CODE QUICK REFERENCE
+----------------------------------
+200 OK              - Request succeeded
+201 Created         - Resource created successfully
+204 No Content      - Request succeeded, no body returned (e.g., DELETE)
+400 Bad Request     - Invalid request syntax or parameters
+401 Unauthorized    - Authentication required or token invalid
+403 Forbidden       - Authenticated but not authorized for this resource
+404 Not Found       - Resource does not exist (or you lack permission to know it exists)
+409 Conflict        - Resource state conflict (e.g., duplicate unique field)
+422 Unprocessable   - Request is well-formed but contains invalid data
+429 Too Many Reqs   - Rate limit exceeded
+500 Internal Error  - Server-side error (contact support if persistent)
+502 Bad Gateway     - Upstream service issue (check status.example.com)
+503 Unavailable     - Planned maintenance or overload (check status.example.com)
+
+DETAILED ERROR RESPONSE FORMAT
+--------------------------------
+All errors return JSON with this structure:
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "The 'email' field must be a valid email address.",
+    "details": {
+      "field": "email",
+      "value": "not-an-email",
+      "rule": "email_format"
+    },
+    "request_id": "req_8f7d3a2b1c4e5f6a"
+  }
+}
+
+The request_id is essential when contacting support about an error.
+
+AUTHENTICATION ERROR CODES
+---------------------------
+AUTH_TOKEN_MISSING        - No Authorization header provided
+AUTH_TOKEN_INVALID        - Token does not exist or was revoked
+AUTH_TOKEN_EXPIRED        - Token has passed its 24-hour expiry
+AUTH_TOKEN_MALFORMED      - Token format is wrong (check for "Bearer " prefix)
+AUTH_INSUFFICIENT_SCOPE   - Token does not have permission for this action
+AUTH_IP_BLOCKED           - Request IP is not on your IP allowlist
+
+Fix: Regenerate API key from Settings > Developer > API Keys
+
+VALIDATION ERROR CODES
+-----------------------
+VALIDATION_REQUIRED       - A required field is missing from the request
+VALIDATION_FORMAT         - Field format is wrong (e.g., invalid email or date)
+VALIDATION_LENGTH         - Field exceeds max length or is below minimum
+VALIDATION_ENUM           - Field value is not one of the accepted values
+VALIDATION_UNIQUE         - Field value must be unique but already exists
+
+Fix: Check the "details" in the error response to identify which field failed.
+
+RESOURCE ERROR CODES
+---------------------
+RESOURCE_NOT_FOUND        - The requested ID does not exist
+RESOURCE_DELETED          - The resource was deleted and cannot be accessed
+RESOURCE_LIMIT_REACHED    - Plan limit reached (e.g., storage full, max users)
+RESOURCE_LOCKED           - Resource is locked by another process (retry in 5s)
+RESOURCE_CONFLICT         - Operation conflicts with current state
+
+RATE LIMIT ERROR CODES
+-----------------------
+RATE_LIMIT_HOURLY         - Hourly request limit exceeded
+RATE_LIMIT_BURST          - Per-second burst limit exceeded (brief pause, then retry)
+RATE_LIMIT_ACCOUNT        - Account-level limit (contact support to increase)
+
+Fix: Wait for the time specified in the Retry-After header.
+
+WEBHOOK ERROR CODES
+--------------------
+WEBHOOK_ENDPOINT_TIMEOUT  - Your endpoint did not respond within 5 seconds
+WEBHOOK_ENDPOINT_ERROR    - Your endpoint returned a non-2xx status code
+WEBHOOK_SIGNATURE_INVALID - Signature validation failed on your end
+WEBHOOK_PAYLOAD_TOO_LARGE - Payload exceeds 10 MB limit
+
+COMMON TROUBLESHOOTING STEPS
+------------------------------
+Step 1: Note the HTTP status code and error code from the response
+Step 2: Copy the request_id from the error response
+Step 3: Check status.example.com for active incidents
+Step 4: Test the same request in our API sandbox at sandbox.example.com
+Step 5: Check our developer docs at developers.example.com for the specific endpoint
+Step 6: If the issue persists, contact support with:
+        - Your account ID
+        - The request_id
+        - The full request you sent (with credentials redacted)
+        - The full error response you received
+        - The timestamp of the failed request
+
+DEBUGGING WITH API LOGS
+------------------------
+Access your recent API call logs:
+  Dashboard > Settings > Developer > API Logs
+
+Each log entry shows:
+  - Timestamp and endpoint called
+  - HTTP status code returned
+  - Request duration
+  - Partial request and response payload
+  - IP address of the caller
+  - Which API key was used
+
+Filter logs by: date range, status code, endpoint, API key
+Export logs: Available in CSV for up to 90 days of history

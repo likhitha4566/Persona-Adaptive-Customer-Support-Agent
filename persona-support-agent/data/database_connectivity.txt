@@ -1,0 +1,80 @@
+DATABASE CONNECTIVITY TROUBLESHOOTING
+=====================================
+
+COMMON CONNECTION ERRORS
+------------------------
+
+Error: "Connection refused" (ECONNREFUSED)
+Cause: Database server is not running or wrong host/port
+Fix:
+  1. Verify DB_HOST and DB_PORT in your environment config
+  2. Default ports: PostgreSQL=5432, MySQL=3306, MongoDB=27017
+  3. Check if the database service is running: `systemctl status postgresql`
+  4. Ensure firewall rules allow connections from your app server IP
+
+Error: "Too many connections"
+Cause: Connection pool exhausted
+Fix:
+  1. Reduce max_connections in your ORM config
+  2. Use connection pooling (PgBouncer for PostgreSQL)
+  3. Close idle connections promptly using context managers
+  4. Default pool size recommendation: 10-20 for web apps
+
+Error: "SSL connection required"
+Cause: Production databases require encrypted connections
+Fix:
+  1. Add ?sslmode=require to your database URL
+  2. PostgreSQL example: postgresql://user:pass@host:5432/db?sslmode=require
+  3. Download SSL certificate from Settings > Database > SSL Certificate
+  4. Point your ORM to the certificate: ssl_ca=/path/to/cert.pem
+
+Error: "Authentication failed for user"
+Cause: Wrong credentials or user lacks permissions
+Fix:
+  1. Verify DB_USER and DB_PASSWORD in your .env file
+  2. Check user permissions: GRANT ALL ON DATABASE dbname TO username;
+  3. Reset database user password from the dashboard under Databases > Users
+
+CONFIGURATION REFERENCE
+-----------------------
+Environment variables required:
+  DB_HOST=your-database-host.example.com
+  DB_PORT=5432
+  DB_NAME=your_database_name
+  DB_USER=your_db_user
+  DB_PASSWORD=your_secure_password
+  DB_SSL=true
+
+CONNECTION TIMEOUT SETTINGS
+----------------------------
+If queries are timing out:
+  - connect_timeout: 10 seconds (recommended)
+  - query_timeout: 30 seconds (recommended)
+  - idle_timeout: 600 seconds (recommended)
+  
+Configure in your ORM or connection string parameters.
+
+PERFORMANCE ISSUES
+------------------
+Slow queries (>500ms):
+  1. Run EXPLAIN ANALYZE on the slow query to find bottlenecks
+  2. Add indexes on columns used in WHERE clauses and JOINs
+  3. Avoid SELECT * — specify only needed columns
+  4. Use query result caching for frequently accessed read-only data
+
+MIGRATION ERRORS
+----------------
+Error: "Relation does not exist" or "Column not found"
+Fix:
+  1. Run pending migrations: python manage.py migrate (Django)
+  2. Check migration state: python manage.py showmigrations
+  3. Never manually edit the migration table in production
+  4. Test migrations on staging before production deployment
+
+BACKUP AND RESTORE
+------------------
+Automated daily backups are included in Professional and Enterprise plans.
+- Retention: 7 days (Professional), 30 days (Enterprise)
+- Restore from: Dashboard > Databases > Backups > Restore Point
+- Manual backup: pg_dump -U user -h host dbname > backup.sql
+- Manual restore: psql -U user -h host dbname < backup.sql

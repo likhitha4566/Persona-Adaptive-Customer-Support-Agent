@@ -1,0 +1,79 @@
+ACCOUNT RECOVERY GUIDE
+======================
+
+FORGOT YOUR PASSWORD
+--------------------
+Step 1: Go to app.example.com/login
+Step 2: Click "Forgot Password?" below the login form
+Step 3: Enter the email address associated with your account
+Step 4: Check your inbox for a reset email (arrives within 2 minutes)
+Step 5: Click the link in the email — it expires in 30 minutes
+Step 6: Enter and confirm your new password
+Step 7: You will be automatically logged in after reset
+
+If you do not receive the reset email:
+- Check your spam/junk folder
+- Ensure you are using the correct email address
+- Add noreply@example.com to your contacts/whitelist
+- Try requesting the reset email again after 5 minutes
+
+LOCKED OUT OF YOUR ACCOUNT
+---------------------------
+Accounts are locked after 5 failed login attempts.
+
+Automatic unlock:
+- Your account auto-unlocks after 30 minutes
+
+Manual unlock:
+- Request an unlock email from app.example.com/unlock
+- Contact support with your account email and last successful login date
+
+TWO-FACTOR AUTHENTICATION (2FA) ISSUES
+---------------------------------------
+Lost your authenticator app:
+  1. Use one of the 8 backup codes provided during 2FA setup
+  2. Backup codes are stored in Settings > Security > Backup Codes
+  3. If backup codes are lost: contact support@example.com from your registered email
+  
+New phone or device:
+  1. Before switching devices: go to Settings > Security > 2FA > Move to New Device
+  2. Scan the new QR code with your new device
+  3. Verify the new device works before removing the old one
+
+RECOVERING A DELETED ACCOUNT
+-----------------------------
+Accounts deleted by the user:
+  - Data is retained for 30 days after deletion
+  - Email support@example.com within 30 days to restore
+  - After 30 days, data is permanently erased and cannot be recovered
+
+Accounts suspended for non-payment:
+  - Update payment method at app.example.com/billing
+  - Account reactivates within 1 hour of successful payment
+  - All data is preserved during suspension
+
+Accounts suspended for policy violations:
+  - Email appeals@example.com with your account ID
+  - Response within 3 business days
+  - Include any relevant context or documentation
+
+CHANGING YOUR ACCOUNT EMAIL
+----------------------------
+Step 1: Go to Settings > Profile > Email Address
+Step 2: Enter your new email address
+Step 3: Verify the new address via confirmation email
+Step 4: Log in with your new email address
+
+Note: You cannot change your email to one already registered in the system.
+
+TRANSFERRING ACCOUNT OWNERSHIP
+-------------------------------
+For team accounts:
+  1. Go to Settings > Team > Members
+  2. Click on the member you want to make owner
+  3. Select "Transfer Ownership" 
+  4. Current owner receives a confirmation email
+  5. Ownership transfers after confirmation
+
+For personal accounts being handed off to a business:
+  - Contact enterprise@example.com for a managed migration

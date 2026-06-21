@@ -1,0 +1,92 @@
+PERFORMANCE OPTIMIZATION GUIDE
+================================
+
+DASHBOARD LOADING SLOWLY
+--------------------------
+If the dashboard takes more than 3 seconds to load:
+
+1. Check our status page: status.example.com
+   - Active incidents may be causing slowdowns
+
+2. Clear your browser cache:
+   - Chrome: Ctrl+Shift+Delete > Cached images and files > Clear
+   - Firefox: Ctrl+Shift+Delete > Cache > Clear
+   - Safari: Develop > Empty Caches (enable Develop menu in Preferences first)
+
+3. Disable browser extensions:
+   - Ad blockers and privacy extensions can interfere with dashboard loading
+   - Test in incognito/private mode to confirm
+
+4. Check your internet connection:
+   - Run a speed test at speedtest.net
+   - Our dashboard requires at least 5 Mbps for optimal performance
+
+5. Try a different browser:
+   - We officially support: Chrome 90+, Firefox 90+, Safari 15+, Edge 90+
+   - Internet Explorer is not supported
+
+FILE UPLOAD ISSUES
+------------------
+Upload failing or taking too long:
+
+File size limits:
+  - Starter Plan: 25 MB per file, 10 GB total storage
+  - Professional Plan: 100 MB per file, 100 GB total storage
+  - Enterprise Plan: 500 MB per file, unlimited storage
+
+Supported file types: PDF, DOCX, XLSX, PNG, JPG, MP4, ZIP, and 40+ more
+If your file type is not supported, contact support to request it.
+
+For large file uploads:
+  - Use our chunked upload API endpoint: POST /v1/files/upload-multipart
+  - This breaks large files into 5 MB chunks to prevent timeouts
+  - Automatic resume if connection drops during upload
+
+EXPORT TAKING TOO LONG
+-----------------------
+Large data exports are processed asynchronously:
+  1. Request export from Settings > Data Export > Start Export
+  2. You will receive an email with a download link when ready
+  3. Typical processing times:
+     - Under 10,000 records: < 5 minutes
+     - 10,000 - 100,000 records: 15-30 minutes
+     - 100,000+ records: 1-2 hours
+  4. Download link is valid for 48 hours
+  5. Check export status: Settings > Data Export > Export History
+
+SEARCH NOT RETURNING RESULTS
+------------------------------
+If search feels slow or incomplete:
+  - Search index refreshes every 30 seconds — very recent items may not appear
+  - Force re-index: Settings > Search > Rebuild Index (available to Admins)
+  - Use advanced search for complex queries: search.example.com/advanced
+  - Full-text search is available on Professional plan and above
+  - Basic search only searches titles on Starter plan
+
+EMAIL NOTIFICATIONS DELAYED
+-----------------------------
+If you are not receiving email notifications promptly:
+  1. Check spam/junk folder and whitelist notifications@example.com
+  2. Verify notification settings: Settings > Notifications > Email
+  3. Check delivery status: Settings > Notifications > Delivery Log
+  4. Our email provider SLA: 99% delivery within 5 minutes
+  5. If delays persist, check your email provider's deferred delivery logs
+
+MOBILE APP PERFORMANCE
+-----------------------
+For issues with the mobile app (iOS and Android):
+
+App loading slowly:
+  - Close and reopen the app
+  - Clear app cache: Device Settings > App > Clear Cache
+  - Ensure app is updated to the latest version
+
+Offline mode:
+  - Enable offline access: App > Settings > Offline Mode
+  - Syncs your 50 most recently accessed items for offline viewing
+  - Changes sync automatically when connection is restored
+
+Push notifications not arriving:
+  - iOS: Settings > Notifications > [App Name] > Allow Notifications
+  - Android: Settings > Apps > [App Name] > Notifications > Enable
+  - In-app: Settings > Notifications > Push Notifications > Enable

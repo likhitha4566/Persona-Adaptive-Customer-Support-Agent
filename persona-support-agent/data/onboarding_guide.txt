@@ -1,0 +1,74 @@
+GETTING STARTED - ONBOARDING GUIDE
+===================================
+Welcome! This guide walks you through setting up your account in the first 30 minutes.
+
+STEP 1: VERIFY YOUR EMAIL (5 minutes)
+--------------------------------------
+After signing up, check your inbox for a verification email from noreply@example.com.
+Click "Verify Email Address" in that email.
+
+If you do not receive it within 5 minutes:
+- Check spam/junk folder
+- Request a new verification email from app.example.com/resend-verification
+- Ensure your email provider is not blocking our domain
+
+STEP 2: COMPLETE YOUR PROFILE (5 minutes)
+------------------------------------------
+1. Go to Settings > Profile
+2. Enter your full name and company name
+3. Upload a profile photo (optional but recommended for team visibility)
+4. Set your timezone — this affects how dates display and when reports are scheduled
+5. Set your preferred language (English, Spanish, French, German, Japanese available)
+6. Save changes
+
+STEP 3: INVITE YOUR TEAM (5 minutes)
+--------------------------------------
+1. Go to Settings > Team > Members > Invite
+2. Enter email addresses (comma-separated to invite multiple)
+3. Set each person's role:
+   - Admin: Full access including billing and settings
+   - Editor: Can create and edit content, cannot change billing
+   - Viewer: Read-only access to all content
+4. Click "Send Invites"
+5. Invited members receive an email to set their password
+
+STEP 4: CONNECT YOUR FIRST INTEGRATION (10 minutes)
+-----------------------------------------------------
+Go to Settings > Integrations and connect the tools your team uses:
+- Slack: Get notifications in your team channels
+- Google Workspace: Sync with Drive and Calendar
+- Zapier: Connect to 5000+ apps without coding
+- Webhook: Send real-time events to your own systems
+
+STEP 5: SET UP API ACCESS (if needed)
+--------------------------------------
+For developers integrating our platform with custom applications:
+1. Go to Settings > Developer > API Keys
+2. Click "Generate New Key"
+3. Name it descriptively (e.g., "Production Backend")
+4. Copy and securely store the key — shown only once
+5. Test it: curl -H "Authorization: Bearer YOUR_KEY" https://api.example.com/v1/ping
+
+UNDERSTANDING YOUR DASHBOARD
+-----------------------------
+Home page sections:
+- Activity Feed: Recent actions by you and your team
+- Quick Stats: Usage summary for the current billing cycle
+- Recent Items: Your 10 most recently accessed items
+- Notifications: System alerts and team mentions
+
+GETTING HELP
+------------
+- Help Center: help.example.com — searchable documentation
+- In-app chat: Click the "?" icon in the bottom-right corner
+- Email support: support@example.com (response within 24 hours on Starter, 4 hours on Professional)
+- Status page: status.example.com — check for ongoing incidents
+- Community forum: community.example.com — ask questions and share tips
+
+KEYBOARD SHORTCUTS
+------------------
+N — New item
+/ — Search
+G then D — Go to Dashboard
+G then S — Go to Settings
+? — Show all keyboard shortcuts

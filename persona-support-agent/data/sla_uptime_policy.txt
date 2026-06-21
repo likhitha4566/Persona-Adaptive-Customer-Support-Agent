@@ -1,0 +1,103 @@
+SERVICE LEVEL AGREEMENT (SLA) AND UPTIME POLICY
+================================================
+
+UPTIME COMMITMENTS
+------------------
+Starter Plan:        99.0% monthly uptime (allows ~7.3 hours downtime/month)
+Professional Plan:   99.5% monthly uptime (allows ~3.6 hours downtime/month)
+Enterprise Plan:     99.9% monthly uptime (allows ~43.8 minutes downtime/month)
+Enterprise Premium:  99.99% uptime (allows ~4.4 minutes downtime/month)
+
+Uptime is measured monthly and reported at status.example.com
+
+WHAT COUNTS AS DOWNTIME
+------------------------
+Downtime = platform is completely unavailable or error rate exceeds 5% of requests.
+
+NOT counted as downtime:
+- Scheduled maintenance (announced 72 hours in advance)
+- Issues caused by customer's own infrastructure or code
+- Force majeure events (natural disasters, widespread internet outages)
+- Degraded performance (slower than normal but still accessible)
+
+SCHEDULED MAINTENANCE WINDOWS
+------------------------------
+- Timing: Sundays, 2:00 AM - 6:00 AM UTC
+- Frequency: First Sunday of each month (routine maintenance)
+- Notice: Announced 72 hours in advance at status.example.com and email
+- Emergency maintenance: 1 hour notice via email and status page
+
+CREDIT POLICY FOR SLA VIOLATIONS
+----------------------------------
+If we fail to meet our uptime commitment in a calendar month:
+
+Uptime Achieved | Credit (% of monthly fee)
+95% - 99%       | 10% credit
+90% - 95%       | 25% credit
+Below 90%       | 50% credit
+
+How to claim a credit:
+  1. Submit within 30 days of the incident
+  2. Email: sla@example.com with your account ID and the incident date
+  3. We verify against our monitoring data
+  4. Credits applied to next invoice, not issued as cash refunds
+
+SUPPORT RESPONSE TIME SLA
+--------------------------
+Starter Plan:
+  - Email support only
+  - Response within 24 business hours
+  - No SLA guarantee
+
+Professional Plan:
+  - Email + live chat support
+  - P1 (system down): 4-hour response
+  - P2 (major feature broken): 8-hour response
+  - P3 (minor issue): 24-hour response
+
+Enterprise Plan:
+  - 24/7 phone, email, and chat support
+  - P1 (system down): 1-hour response, 4-hour resolution target
+  - P2 (major feature broken): 2-hour response, 8-hour resolution target
+  - P3 (minor issue): 4-hour response
+  - Dedicated Customer Success Manager
+
+INCIDENT SEVERITY DEFINITIONS
+------------------------------
+Priority 1 (P1 - Critical):
+  - Complete platform outage
+  - Data loss or corruption
+  - Security breach
+  - All users unable to access the system
+
+Priority 2 (P2 - High):
+  - Core feature unavailable (e.g., file upload, search, reporting)
+  - Significant performance degradation affecting majority of users
+  - Integration failures affecting business-critical workflows
+
+Priority 3 (P3 - Medium):
+  - Non-critical feature unavailable
+  - Intermittent issues affecting some users
+  - Cosmetic or UI issues
+
+Priority 4 (P4 - Low):
+  - Feature requests
+  - Documentation questions
+  - Minor improvements
+
+STATUS PAGE AND MONITORING
+--------------------------
+Real-time platform status: status.example.com
+Subscribe to status updates (email/SMS/Slack) at status.example.com/subscribe
+
+Our monitoring:
+  - Uptime checks every 60 seconds from 5 geographic regions
+  - Automated incident creation if 2+ regions detect failure
+  - PagerDuty integration for on-call engineer alerting
+
+DISASTER RECOVERY
+-----------------
+Recovery Time Objective (RTO): 4 hours (Professional), 1 hour (Enterprise)
+Recovery Point Objective (RPO): 24 hours (Professional), 1 hour (Enterprise)
+Data replicated across: 2 availability zones (Professional), 3 AZs (Enterprise)
+DR drill frequency: Quarterly (results shared with Enterprise customers)
