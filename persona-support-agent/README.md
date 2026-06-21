@@ -291,9 +291,7 @@ Open `http://localhost:8501` in your browser.
 
 ---
 
-## 📹 Demo
 
-*Screen recording link: [Add your Loom/YouTube link here]*
 
 ---
 
